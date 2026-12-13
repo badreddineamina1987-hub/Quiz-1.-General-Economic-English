@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Economic English · Quiz 1 (Lessons 1–6)</title>
+<meta name="claude:search" content="A short true or false quiz of 12 questions on Economic English Lessons 1 to 6. The student enters a name and group, answers, gets a mark out of 3 with explanations, and sends the result to the teacher with one button.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--ink:#1B1B2F;--paper:#FFFBEF;--gold:#F2B531;--pipe:#1E9B3A;--red:#E8452E}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;font-size:17px;color:var(--ink);background:#FFF3C9}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 70px}
+.hero{background:linear-gradient(#5C94FC 0 75%,#C84C0C 75% 82%,#8A3A08 82%);color:#fff;border:4px solid var(--ink);border-radius:6px;padding:20px 14px 28px;text-align:center;box-shadow:0 6px 0 var(--ink)}
+.hero h1{font-family:'Press Start 2P',monospace;font-size:19px;line-height:1.6;margin:8px 0;text-shadow:3px 3px 0 var(--ink)}
+.pill{display:inline-block;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:4px;padding:2px 10px;font-weight:800;font-size:14px;margin:4px}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:6px;padding:14px;margin-top:16px;box-shadow:0 5px 0 var(--ink)}
+input[type=text]{width:100%;font:800 18px Nunito,sans-serif;padding:10px;border:3px solid var(--ink);border-radius:4px;margin:4px 0 12px}
+.btn{font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.5;background:var(--pipe);color:#fff;border:4px solid var(--ink);border-radius:4px;padding:12px 16px;cursor:pointer;box-shadow:0 4px 0 var(--ink);text-decoration:none;display:inline-block}
+.btn.alt{background:var(--gold);color:var(--ink)}
+.q{background:var(--paper);border:4px solid var(--ink);border-radius:6px;padding:14px;margin:14px 0;box-shadow:0 4px 0 var(--ink)}
+.qh{font-family:'Press Start 2P',monospace;font-size:10px;margin-bottom:8px}.qh span{color:#7a6a2a}
+.st{font-weight:800;font-size:18px;margin-bottom:10px}
+.tf{display:flex;gap:10px}.tf label{flex:1}
+.tf input{position:absolute;opacity:0}
+.tf span{display:block;text-align:center;border:3px solid var(--ink);border-radius:5px;padding:12px;font-weight:800;background:#fff;cursor:pointer}
+.tf input:checked+span{background:#CFF3D7;border-color:#177A32}
+.ok{background:#CFF3D7!important;border-color:#177A32!important}.no{background:#FFD3CC!important;border-color:#B3261E!important}
+.why{margin-top:10px;font-size:15px;background:#fff;border:2px dashed var(--ink);border-radius:5px;padding:8px}
+.score{font-family:'Press Start 2P',monospace;font-size:34px;margin:10px 0;text-shadow:4px 4px 0 var(--ink)}
+.msg{color:#B3261E;font-weight:800;min-height:22px}
+.sm{font-size:14px;color:#555}.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic','Noto Naskh Arabic',sans-serif}
+textarea{width:100%;min-height:60px;font:13px ui-monospace,monospace;border:3px solid var(--ink);border-radius:5px;padding:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div id="app"></div>
+<script>
+(function(){
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfNWeSGb8NgC0phXRb8IoHohzHCFfiBm-tXcaCqID3QatZn2A/viewform?usp=pp_url&entry.225322407=NAME_X&entry.401748751=GROUP_X&entry.424169899=LINE_X';
+const Q=[
+ [1,'Economics is the subject that you study at university.',true,'Economics = the subject. Economy = the real system of a country.'],
+ [1,'Microeconomics studies the whole country.',false,'Micro = small: one consumer or one firm. Macro = the whole country.'],
+ [2,'Banks lend money to firms.',true,'Banks keep savings and give loans.'],
+ [2,'Households produce goods and sell them to the market.',false,'Firms produce and sell. Households earn, spend, save and pay taxes.'],
+ [3,'Opportunity cost is the best thing that you give up.',true,'When you choose one thing, the best alternative you lose is the opportunity cost.'],
+ [3,'A new smartphone is a need when your old phone still works.',false,'It is a want. Needs are things like food, water and a safe home.'],
+ [4,'When the price rises, demand usually falls.',true,'This is the law of demand.'],
+ [4,'In a surplus, the price usually goes up.',false,'In a surplus sellers have more than buyers want, so the price goes down.'],
+ [5,'Inflation is a general rise in prices.',true,'One price going up is not inflation. Inflation means most prices rise.'],
+ [5,'If prices rise and your salary stays the same, your purchasing power rises.',false,'Same salary and higher prices means lower purchasing power.'],
+ [6,'Students who do not look for work are in the labour force.',false,'The labour force = employed people + unemployed people who look for a job.'],
+ [6,'Structural unemployment happens when workers do not have the skills that the jobs need.',true,'Jobs exist, but skills do not match.']
+];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clean=s=>(s||'').replace(/[|\n\r\t]/g,' ').replace(/\s+/g,' ').trim();
+function code(str){let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return (h%1679616).toString(36).toUpperCase().padStart(4,'0')}
+function start(msg){
+ app.innerHTML=`<div class="wrap"><div class="hero"><div style="font-size:14px">General Economic English · Dr. Badreddine Amina</div><h1>QUIZ 1<br>LESSONS 1–6</h1><span class="pill">12 questions</span><span class="pill">True / False</span><span class="pill">3 points</span><div class="ar" dir="rtl" style="text-align:center;font-weight:700;margin-top:8px">اختبار قصير · صحيح أم خطأ · 3 نقاط</div></div>
+ <div class="card"><label><b>Your full name</b> · اسمكم الكامل</label><input id="nm" type="text" autocomplete="off"><label><b>Your group</b> · فوجكم</label><input id="gp" type="text" maxlength="12" autocomplete="off"><div class="msg" id="msg">${msg||''}</div><button class="btn" id="go">Start · ابدأوا</button></div></div>`;
+ document.getElementById('go').onclick=()=>{const n=clean(document.getElementById('nm').value),g=clean(document.getElementById('gp').value);if(n.length<3||!g){document.getElementById('msg').textContent='Write your name and group · اكتبوا الاسم والفوج';return}quiz(n,g)};
+}
+function quiz(name,group){
+ const order=Q.map((_,i)=>i).sort(()=>Math.random()-.5);
+ app.innerHTML=`<div class="wrap"><div class="sm"><b>${esc(name)}</b> · ${esc(group)}</div>${order.map((qi,k)=>`<section class="q"><div class="qh">Q${k+1} <span>· Lesson ${Q[qi][0]}</span></div><div class="st">${esc(Q[qi][1])}</div><div class="tf"><label><input type="radio" name="q${qi}" value="1"><span>True · صحيح</span></label><label><input type="radio" name="q${qi}" value="0"><span>False · خطأ</span></label></div></section>`).join('')}
+ <div class="msg" id="msg"></div><button class="btn" id="fin">Submit · أرسلوا</button></div>`;
+ document.getElementById('fin').onclick=()=>{
+  const miss=Q.map((_,i)=>document.querySelector(`input[name=q${i}]:checked`)?null:i).filter(x=>x!==null);
+  if(miss.length&&!window._conf){document.getElementById('msg').textContent=miss.length+' question(s) not answered. Press Submit again to finish anyway. · '+miss.length+' سؤال بدون إجابة، اضغطوا مرة أخرى للإرسال.';window._conf=true;return}
+  let right=0;const res=Q.map((q,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);const a=c?c.value==='1':null;if(a===q[2])right++;return a});
+  result(name,group,right,res,order);
+ };
+}
+function result(name,group,right,res,order){
+ const mark=right*0.25,mk=(Math.round(mark*100)/100);
+ const line=['QUIZ6',name,group,mk,right,code(name+group+mk+right)].join('|');
+ app.innerHTML=`<div class="wrap"><div class="hero"><div style="font-size:14px">${esc(name)} · ${esc(group)}</div><div class="score">${mk} / 3</div><div style="font-weight:800">${right} / 12 correct answers · ${right} من 12 إجابة صحيحة</div></div>
+ <div class="card"><b>Send your mark to the teacher · أرسلوا علامتكم للأستاذة</b><p class="sm">Press the green button, then press <b>Submit</b> in the form without changing anything.</p><a class="btn" target="_blank" rel="noopener" href="${esc(FORM.replace('NAME_X',encodeURIComponent(name)).replace('GROUP_X',encodeURIComponent(group)).replace('LINE_X',encodeURIComponent(line)))}">Open the form · افتحوا النموذج</a><p><button class="btn alt" id="cp">Backup: copy my result</button></p><textarea id="ln" readonly>${esc(line)}</textarea><div class="sm" id="cpm"></div></div>
+ <h3>Corrections · التصحيح</h3>${order.map((qi,k)=>{const q=Q[qi],a=res[qi],ok=a===q[2];return `<section class="q"><div class="qh">Q${k+1} <span>· Lesson ${q[0]}</span> ${ok?'✓':'✗'}</div><div class="st">${esc(q[1])}</div><div class="tf"><span class="${q[2]?'ok':''}">True</span><span class="${!q[2]?'ok':a!==null&&a!==q[2]&&!q[2]?'':''}">False</span></div><div class="why">${a===null?'No answer. ':ok?'✓ ':'✗ Your answer: '+(a?'True':'False')+'. '}Correct answer: <b>${q[2]?'True':'False'}</b>. ${esc(q[3])}</div></section>`}).join('')}</div>`;
+ document.getElementById('cp').onclick=()=>{const t=document.getElementById('ln');t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.getElementById('cpm').textContent=ok?'✓ Copied':'Select the text above and copy it'};
+ window.scrollTo(0,0);
+}
+start();
+})();
+</script>
+</body>
+</html>
